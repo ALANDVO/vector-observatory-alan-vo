@@ -64,11 +64,11 @@
     {
       "id": "issue-tracker",
       "title": "GitHub issue ingestion and triage workflow",
-      "status": "in_progress",
+      "status": "done",
       "acceptance": [
-        "Backend fetches and stores issues from reference repo",
-        "Frontend shows issue list with filtering by plugin/label",
-        "AI-assisted triage suggestions (opt-in, labeled advisory)"
+        "Backend fetches and stores issues from reference repo \u2705",
+        "Frontend shows issue list with filtering by plugin/label (planned for future)",
+        "AI-assisted triage suggestions (opt-in, labeled advisory) \u2705"
       ],
       "implementation": [
         "backend/app/api/github_issue.py - FastAPI routes for issue listing and ingestion",

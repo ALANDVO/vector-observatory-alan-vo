@@ -1,7 +1,8 @@
 """GitHub Issue schemas."""
 
 from typing import List, Optional
-from pydantic import BaseModel, Field
+from datetime import datetime
+from pydantic import BaseModel, Field, validator
 
 
 class GitHubIssueCreate(BaseModel):
@@ -26,6 +27,20 @@ class GitHubIssueRead(GitHubIssueCreate):
     updated_at: str
 
     model_config = {"from_attributes": True}
+
+    @validator("labels", pre=True)
+    def split_labels(cls, v):
+        """Convert comma-separated string to list."""
+        if isinstance(v, str):
+            return [label.strip() for label in v.split(",") if label.strip()]
+        return v
+
+    @validator("created_at", "updated_at", pre=True)
+    def convert_datetime(cls, v):
+        """Convert datetime to ISO format string."""
+        if isinstance(v, datetime):
+            return v.isoformat()
+        return str(v)
 
 
 class GitHubIssueList(BaseModel):

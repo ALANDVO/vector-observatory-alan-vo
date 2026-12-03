@@ -54,30 +54,31 @@ async def fetch_issues_from_repo(
     items = []
     for issue_data in data:
         # Check if issue already stored
-        async with SessionLocal() as db:
-            existing = db.query(GitHubIssue).filter(
-                GitHubIssue.github_id == issue_data["id"]
-            ).first()
-            
-            if not existing:
-                # Create new issue
-                from datetime import datetime, timezone
-                github_issue = GitHubIssue(
-                    github_id=issue_data["id"],
-                    repository=repo,
-                    number=issue_data["number"],
-                    title=issue_data["title"],
-                    body=issue_data.get("body"),
-                    state=issue_data.get("state", "open"),
-                    labels=",".join([label["name"] for label in issue_data.get("labels", [])]) 
-                    if issue_data.get("labels") else None,
-                    author_login=issue_data.get("author", {}).get("login"),
-                )
-                db.add(github_issue)
-                db.commit()
-                db.refresh(github_issue)
-            
-            items.append(GitHubIssueRead.model_validate(existing or github_issue))
+        db = SessionLocal()
+        existing = db.query(GitHubIssue).filter(
+            GitHubIssue.github_id == issue_data["id"]
+        ).first()
+        
+        if not existing:
+            # Create new issue
+            from datetime import datetime, timezone
+            github_issue = GitHubIssue(
+                github_id=issue_data["id"],
+                repository=repo,
+                number=issue_data["number"],
+                title=issue_data["title"],
+                body=issue_data.get("body"),
+                state=issue_data.get("state", "open"),
+                labels=",".join([label["name"] for label in issue_data.get("labels", [])]) 
+                if issue_data.get("labels") else None,
+                author_login=issue_data.get("author", {}).get("login"),
+            )
+            db.add(github_issue)
+            db.commit()
+            db.refresh(github_issue)
+        
+        items.append(GitHubIssueRead.model_validate(existing or github_issue))
+        db.close()
     
     # Get total count from Link header or first page
     total = len(data)
@@ -107,44 +108,46 @@ async def store_issue_from_payload(
     
     github_id = payload["id"]
     
-    async with SessionLocal() as db:
-        existing = db.query(GitHubIssue).filter(
-            GitHubIssue.github_id == github_id
-        ).first()
-        
-        if existing:
-            # Update existing
-            for key, value in {
-                "repository": repo,
-                "number": payload["number"],
-                "title": payload["title"],
-                "body": payload.get("body"),
-                "state": payload.get("state", "open"),
-                "labels": ",".join([label["name"] for label in payload.get("labels", [])]) 
-                if payload.get("labels") else None,
-                "author_login": payload.get("author", {}).get("login"),
-            }.items():
-                setattr(existing, key, value)
-            db.commit()
-            db.refresh(existing)
-            return existing
-        
-        # Create new
-        github_issue = GitHubIssue(
-            github_id=github_id,
-            repository=repo,
-            number=payload["number"],
-            title=payload["title"],
-            body=payload.get("body"),
-            state=payload.get("state", "open"),
-            labels=",".join([label["name"] for label in payload.get("labels", [])]) 
+    db = SessionLocal()
+    existing = db.query(GitHubIssue).filter(
+        GitHubIssue.github_id == github_id
+    ).first()
+    
+    if existing:
+        # Update existing
+        for key, value in {
+            "repository": repo,
+            "number": payload["number"],
+            "title": payload["title"],
+            "body": payload.get("body"),
+            "state": payload.get("state", "open"),
+            "labels": ",".join([label["name"] for label in payload.get("labels", [])]) 
             if payload.get("labels") else None,
-            author_login=payload.get("author", {}).get("login"),
-        )
-        db.add(github_issue)
+            "author_login": payload.get("author", {}).get("login"),
+        }.items():
+            setattr(existing, key, value)
         db.commit()
-        db.refresh(github_issue)
-        return github_issue
+        db.refresh(existing)
+        db.close()
+        return existing
+    
+    # Create new
+    github_issue = GitHubIssue(
+        github_id=github_id,
+        repository=repo,
+        number=payload["number"],
+        title=payload["title"],
+        body=payload.get("body"),
+        state=payload.get("state", "open"),
+        labels=",".join([label["name"] for label in payload.get("labels", [])]) 
+        if payload.get("labels") else None,
+        author_login=payload.get("author", {}).get("login"),
+    )
+    db.add(github_issue)
+    db.commit()
+    db.refresh(github_issue)
+    db.close()
+    return github_issue
 
 
 async def get_triage_suggestion(

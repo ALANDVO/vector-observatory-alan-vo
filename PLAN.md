@@ -4,7 +4,7 @@ Each round completes one feature or repair. Future items are planned, not implem
 
 ## Current round
 
-skill-catalog
+quality-analysis
 
 ## Roadmap
 
@@ -50,12 +50,16 @@ Implementation: `backend/app/api/github_issue.py - FastAPI routes for issue list
 
 ### quality-analysis — Content quality analysis engine (Chinese anti-slop detection)
 
-Status: planned
+Status: in_progress
 
 Acceptance:
 - Deterministic offline analyzer for Chinese AI patterns
 - API endpoint returns structured quality report
 - Frontend workflow: paste text -> get quality score + suggestions
+
+Implementation: `backend/app/quality_analysis/analyzer.py - Deterministic Chinese pattern analyzer`, `backend/app/api/quality_analysis.py - FastAPI endpoint`, `backend/app/api/__init__.py - Router registration`, `backend/app/main.py - App wiring`
+
+Tests: `backend/tests/test_quality_analysis.py - Unit tests for analyzer`
 
 ---
 

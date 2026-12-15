@@ -1,6 +1,6 @@
 # Vector Observatory — Alan Vo
 
-Current version: `1.7.0`.
+Current version: `1.8.0`.
 
 > Work in progress. This checkpoint may be incomplete or fail tests. See PLAN.md and STATUS.md before use.
 
@@ -69,7 +69,7 @@ graph TB
 | Plugin Catalog API | 🚧 Planned | CRUD, search, pagination, filtering |
 | Skill Detail View | 🚧 Planned | Full skill metadata with stability badge |
 | GitHub Issue Ingestion | 🚧 Planned | Sync issues from upstream repo |
-| Chinese Quality Analysis | 🚧 Planned | 30+ banned phrases, punctuation rules, 4-layer scoring |
+| Chinese Quality Analysis | ✅ Implemented | 30+ banned phrases, punctuation rules, 4-layer scoring |
 | OIDC Authentication | 🚧 Planned | Keycloak with viewer/analyst/admin roles |
 | Docker Compose | ✅ Implemented | Backend, frontend, Keycloak with health checks |
 
@@ -150,7 +150,7 @@ Response format:
 
 ## AI/ML Evaluation
 
-### Chinese Content Quality Analysis (Planned)
+### Chinese Content Quality Analysis (Implemented)
 
 **Approach:** Deterministic offline rules engine based on [stop-slop-zh](https://github.com/pencil20388-eng/stop-slop-zh) patterns:
 - 30+ banned Chinese AI filler phrases (e.g., "总而言之", "值得一提的是", "不得不说")

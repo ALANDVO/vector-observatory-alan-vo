@@ -1,5 +1,26 @@
 # Changelog
 
+## 1.8.0 — work-in-progress checkpoint
+
+Partial code published for continued development. Known issues: STATUS.md.
+
+## 1.7.1 — quality-analysis checkpoint
+
+### Added
+- **Deterministic Chinese AI-content anti-slop analyzer** (`backend/app/quality_analysis/analyzer.py`):
+  - Substring-based pattern matching for calques, formulaic filler phrases, and grammar markers
+  - Structured `QualityReport` with `overall_score` (0-1 human-likeness), `ai_likelihood`, `detected_patterns`, `pattern_categories`, and `suggestions`
+  - No LLM or external service dependency — 100% deterministic offline analysis
+- **FastAPI quality-analysis endpoint** (`POST /api/v1/quality-analysis`):
+  - Accepts JSON `{"text": "..."}` request body
+  - Returns structured quality report response
+  - Validation for empty input
+- **API package registration** (`backend/app/api/__init__.py`): registered `quality_analysis_router`
+- **Application wiring** (`backend/app/main.py`): lifespan includes `init_db()` and `seed_data()`
+
+### Changed
+- Version bump to 1.7.1
+
 ## 1.7.0 — work-in-progress checkpoint
 
 Partial code published for continued development. Known issues: STATUS.md.
@@ -56,8 +77,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ---
 
 Alan Vo · [alanvo.net](https://alanvo.net) · [X: @alanvoasi](https://x.com/alanvoasi)
-CHANGELOG: version 1.3.1
-CHANGELOG: last_feature: issue-tracker
-CHANGELOG: current_feature: issue-tracker
+CHANGELOG: version 1.7.1
+CHANGELOG: last_feature: quality-analysis
+CHANGELOG: current_feature: quality-analysis
 CHANGELOG: plan_complete: false
 CHANGELOG: sha: will be updated on publish

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "current_feature": "skill-catalog",
+  "current_feature": "quality-analysis",
   "features": [
     {
       "id": "skeleton",
@@ -66,9 +66,9 @@
       "title": "GitHub issue ingestion and triage workflow",
       "status": "done",
       "acceptance": [
-        "Backend fetches and stores issues from reference repo \u2705",
+        "Backend fetches and stores issues from reference repo ✅",
         "Frontend shows issue list with filtering by plugin/label (planned for future)",
-        "AI-assisted triage suggestions (opt-in, labeled advisory) \u2705"
+        "AI-assisted triage suggestions (opt-in, labeled advisory) ✅"
       ],
       "implementation": [
         "backend/app/api/github_issue.py - FastAPI routes for issue listing and ingestion",
@@ -82,14 +82,21 @@
     {
       "id": "quality-analysis",
       "title": "Content quality analysis engine (Chinese anti-slop detection)",
-      "status": "planned",
+      "status": "in_progress",
       "acceptance": [
         "Deterministic offline analyzer for Chinese AI patterns",
         "API endpoint returns structured quality report",
         "Frontend workflow: paste text -> get quality score + suggestions"
       ],
-      "implementation": [],
-      "tests": []
+      "implementation": [
+        "backend/app/quality_analysis/analyzer.py - Deterministic Chinese pattern analyzer",
+        "backend/app/api/quality_analysis.py - FastAPI endpoint",
+        "backend/app/api/__init__.py - Router registration",
+        "backend/app/main.py - App wiring"
+      ],
+      "tests": [
+        "backend/tests/test_quality_analysis.py - Unit tests for analyzer"
+      ]
     }
   ]
 }

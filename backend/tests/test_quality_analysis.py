@@ -134,3 +134,28 @@ class TestOverallScoreInversion:
         report_human = analyze_quality("The project addresses a critical need")
         assert report_human.ai_likelihood == 0.0, "Expected no AI patterns in clean text"
         assert report_human.overall_score == 1.0, "Expected overall_score = 1.0 for clean human text"
+
+
+
+class TestNormalizeUnicodeWhitespace:
+    """Test that _normalize handles Unicode/CJK whitespace correctly."""
+
+    def test_ideographic_space_stripped(self):
+        """Ideographic space U+3000 at ends should be stripped."""
+        from app.quality_analysis.analyzer import _normalize
+        norm = _normalize("　首先其次　")
+        assert norm == "首先其次", f"Expected '首先其次', got {repr(norm)}"
+
+    def test_fullwidth_space_stripped(self):
+        """Fullwidth space should be stripped from ends like ASCII whitespace."""
+        from app.quality_analysis.analyzer import _normalize
+        norm = _normalize("  　hello　  ")
+        assert norm == "hello", f"Expected 'hello', got {repr(norm)}"
+
+    def test_normal_chinese_unchanged(self):
+        """Normal Chinese text without surrounding whitespace should be unchanged."""
+        from app.quality_analysis.analyzer import _normalize
+        norm = _normalize("正常的文本")
+        assert norm == "正常的文本", f"Expected '正常的文本', got {repr(norm)}"
+
+

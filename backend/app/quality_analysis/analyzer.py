@@ -135,8 +135,20 @@ class QualityReport:
 
 
 def _normalize(t: str) -> str:
-    """Lowercase and strip ASCII whitespace for pattern matching."""
-    return t.lower().strip()
+    """Lowercase and strip ASCII and CJK whitespace for pattern matching."""
+    import unicodedata
+    # Remove leading/trailing ASCII whitespace
+    stripped = t.strip()
+    # Also strip common CJK/Unicode whitespace (category Zs)
+    # Strip from both ends while characters are whitespace
+    i = 0
+    while i < len(stripped) and unicodedata.category(stripped[i]) == 'Zs':
+        i += 1
+    j = len(stripped)
+    while j > i and unicodedata.category(stripped[j-1]) == 'Zs':
+        j -= 1
+    stripped = stripped[i:j]
+    return stripped.lower()
 
 
 def _pattern_match(norm: str, pattern: str) -> bool:

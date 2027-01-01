@@ -25,7 +25,6 @@ _CALQUES: Set[str] = {
     "on the other hand",  # "另一方面"
     "in conclusion", # "总之"
     "it is important to note",  # "值得注意"
-    "needless to say",  # "不必说"
     "as can be seen",   # "可见"
     "it goes without saying",  # "不言而喻"
     "despite the fact that",  # "尽管"
@@ -58,7 +57,6 @@ _FILLERS: Set[str] = {
     "it goes without saying that",
     "it is clear that",
     "it is obvious that",
-    "needless to say",
     "it is vital to",
     "it is necessary to",
     "as a whole",
